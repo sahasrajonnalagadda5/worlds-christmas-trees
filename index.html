@@ -5,96 +5,538 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The World's Christmas Tree</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;background:#101b25;color:#fff;text-align:center}
-header{padding:55px 20px 15px}
-h1{font-size:clamp(35px,7vw,65px);font-weight:normal;margin:10px}
-p{color:#d8d9d4;line-height:1.7}
-.tree{font-size:clamp(150px,35vw,300px);line-height:1.2;filter:drop-shadow(0 0 25px #d6b56c)}
-.subtitle{font-size:17px}
-button{background:#d8b875;color:#15212a;border:0;border-radius:30px;padding:14px 24px;font-size:15px;cursor:pointer;margin:8px}
-section{padding:25px 20px}
-.card{max-width:430px;margin:20px auto;padding:25px;background:#1c2b35;border:1px solid #59636a;border-radius:18px}
-input,textarea,select{width:100%;padding:13px;margin:8px 0;border-radius:9px;border:1px solid #9b9b8c;background:#f8f6ef;color:#18232a;font:15px Arial}
-textarea{min-height:90px}
-.hidden{display:none}
-#status{color:#e7cb8e}
-footer{padding:35px;color:#b8c0c4}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #101b25;
+  color: #fff;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+header { padding: 45px 15px 15px; }
+
+h1 {
+  font-size: clamp(36px, 7vw, 65px);
+  font-weight: normal;
+  margin: 15px 0;
+}
+
+p { color: #d5d9d8; line-height: 1.6; }
+
+section { padding: 25px 15px; }
+
+.tree {
+  font-size: clamp(150px, 35vw, 280px);
+  line-height: 1.2;
+  filter: drop-shadow(0 0 25px #d8b875);
+}
+
+.card {
+  max-width: 440px;
+  margin: 20px auto;
+  padding: 25px;
+  background: #1c2b35;
+  border: 1px solid #59636a;
+  border-radius: 18px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border-radius: 9px;
+  border: 1px solid #aaa;
+  background: #f8f6ef;
+  color: #18232a;
+  font-size: 15px;
+}
+
+textarea { min-height: 90px; }
+
+button {
+  background: #d8b875;
+  color: #15212a;
+  border: 0;
+  border-radius: 25px;
+  padding: 13px 22px;
+  margin: 7px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.secondary { background: #d9e0e4; }
+
+.hidden { display: none !important; }
+
+#ornamentList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.ornament {
+  width: 90px;
+  min-height: 95px;
+  background: #243641;
+  border: 1px solid #65727b;
+  border-radius: 14px;
+  color: white;
+  padding: 10px;
+}
+
+.ornament-symbol { font-size: 32px; }
+
+#messageDisplay {
+  max-width: 440px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #263943;
+  border-radius: 15px;
+}
+
+#status, #authStatus, #formStatus {
+  color: #e7cb8e;
+}
+
+footer { padding: 35px; color: #b8c0c4; }
 </style>
 </head>
+
 <body>
+
 <header>
-<p>ONE TREE · ONE WORLD · A MILLION WISHES</p>
-<h1>The World's Christmas Tree</h1>
-<p class="subtitle">A little piece of Christmas, shared by the whole world.</p>
+  <p>ONE TREE · ONE WORLD · A MILLION WISHES</p>
+  <h1>The World's Christmas Tree</h1>
+  <p>A little piece of Christmas, shared by the whole world.</p>
 </header>
 
 <section>
-<div id="tree" class="tree">🎄</div>
-<h2 id="treeTitle">A tree for everyone.</h2>
-<p id="treeText">Every ornament holds a name, a place and a little Christmas message.</p>
-<p id="status"></p>
+  <div id="tree" class="tree hidden">🎄</div>
+  <h2 id="treeTitle">Something magical is coming...</h2>
+  <p id="treeText">
+    Our worldwide Christmas tree will be revealed on Christmas Eve.
+  </p>
+  <p id="status"></p>
 </section>
 
 <section>
-<div class="card">
-<h2>Add your ornament ✨</h2>
-<p>Become a little part of our worldwide Christmas tree.</p>
-<form id="ornamentForm">
-<input id="nickname" placeholder="Your nickname" maxlength="30" required>
-<input id="country" placeholder="Your country" maxlength="60" required>
-<select id="shape">
-<option value="round">Round ornament</option>
-<option value="star">Star</option>
-<option value="heart">Heart</option>
-<option value="bell">Bell</option>
-</select>
-<select id="color">
-<option value="#d8b875">Golden</option>
-<option value="#d97979">Red</option>
-<option value="#83b99b">Green</option>
-<option value="#a9b9dc">Blue</option>
-<option value="#d6a7cf">Pink</option>
-</select>
-<textarea id="message" maxlength="250" placeholder="Your little Christmas message (optional)"></textarea>
-<button type="submit">Add my ornament</button>
-</form>
-<p id="formStatus"></p>
-</div>
+  <div class="card">
+    <h2>Your Christmas account ✨</h2>
+    <p>Create an account or sign in to add your ornament.</p>
+
+    <form id="signupForm">
+      <h3>Create account</h3>
+      <input id="signupEmail" type="email"
+        placeholder="Your email" required>
+      <input id="signupPassword" type="password"
+        placeholder="Create a password (at least 6 characters)"
+        minlength="6" required>
+      <button type="submit">Create account</button>
+    </form>
+
+    <hr>
+
+    <form id="loginForm">
+      <h3>Already have an account?</h3>
+      <input id="loginEmail" type="email"
+        placeholder="Your email" required>
+      <input id="loginPassword" type="password"
+        placeholder="Your password" required>
+      <button type="submit">Sign in</button>
+    </form>
+
+    <button id="logoutButton" class="secondary hidden">
+      Sign out
+    </button>
+
+    <p id="authStatus"></p>
+  </div>
 </section>
 
-<section>
-<h2>Messages from around the world 💌</h2>
-<p>After the tree is revealed, click an ornament to read its message.</p>
-<div id="ornamentList"></div>
+<section id="contributionSection" class="hidden">
+  <div class="card">
+    <h2>Add your ornament 🎁</h2>
+    <p>Everyone gets one ornament on our shared tree.</p>
+
+    <form id="ornamentForm">
+      <input id="nickname" maxlength="30"
+        placeholder="Your nickname" required>
+
+      <input id="country" maxlength="60"
+        placeholder="Your country" required>
+
+      <select id="shape">
+        <option value="round">Round ornament</option>
+        <option value="star">Star</option>
+        <option value="heart">Heart</option>
+        <option value="bell">Bell</option>
+      </select>
+
+      <select id="color">
+        <option value="#d8b875">Golden</option>
+        <option value="#d97979">Red</option>
+        <option value="#83b99b">Green</option>
+        <option value="#a9b9dc">Blue</option>
+        <option value="#d6a7cf">Pink</option>
+      </select>
+
+      <textarea id="message" maxlength="250"
+        placeholder="Your little Christmas message (optional)">
+      </textarea>
+
+      <button id="addButton" type="submit">
+        Add my ornament
+      </button>
+    </form>
+
+    <p id="formStatus"></p>
+  </div>
 </section>
 
-<footer>Made with Christmas spirit, for the whole world. ✨</footer>
+<section id="worldSection" class="hidden">
+  <h2>Ornaments from around the world 🌍</h2>
+  <p>Click an ornament to discover its Christmas message.</p>
+
+  <div id="ornamentList"></div>
+  <div id="messageDisplay" class="hidden"></div>
+</section>
+
+<footer>
+  Made with Christmas spirit, for the whole world. ✨
+</footer>
+
+<!-- Supabase library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const REVEAL_DATE = new Date("2026-12-24T18:30:00+00:00");
-const tree = document.getElementById("tree");
-const title = document.getElementById("treeTitle");
-const treeText = document.getElementById("treeText");
-const status = document.getElementById("status");
-const list = document.getElementById("ornamentList");
+// STEP 1: Add your Supabase connection details here.
+const SUPABASE_URL = "https://qpmdpcxrwtvgyhazdrhg.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_atWsXFH56F04QkE05JYLjA_2nBYcE2R";
 
-function checkReveal(){
-  const revealed = new Date() >= REVEAL_DATE;
-  tree.classList.toggle("hidden",!revealed);
-  title.textContent = revealed ? "Our tree is revealed! ✨" : "Something magical is coming...";
-  treeText.textContent = revealed ? "The world is decorating one tree together." : "Come back on Christmas Eve to see our shared tree.";
-  status.textContent = revealed ? "The Christmas tree is now open to everyone." : "The tree will be revealed on December 24.";
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// STEP 2: Christmas tree reveal date.
+const REVEAL_DATE = new Date("2026-12-24T18:30:00Z");
+
+let currentUser = null;
+let hasOrnament = false;
+
+const $ = id => document.getElementById(id);
+
+const symbols = {
+  round: "●",
+  star: "⭐",
+  heart: "❤️",
+  bell: "🔔"
+};
+
+function isRevealed() {
+  return new Date() >= REVEAL_DATE;
 }
-checkReveal();
-setInterval(checkReveal,60000);
 
-document.getElementById("ornamentForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  document.getElementById("formStatus").textContent =
-    "Our database connection is not set up yet. Your ornament has not been saved. We'll connect it in the next step.";
+function updateReveal() {
+  const revealed = isRevealed();
+
+  $("tree").classList.toggle("hidden", !revealed);
+  $("worldSection").classList.toggle("hidden", !revealed);
+
+  $("treeTitle").textContent = revealed
+    ? "Our tree is revealed! ✨"
+    : "Something magical is coming...";
+
+  $("treeText").textContent = revealed
+    ? "The world has decorated one tree together."
+    : "Come back on Christmas Eve to see our shared tree.";
+
+  $("status").textContent = revealed
+    ? "The Christmas tree is open to everyone!"
+    : "The reveal is December 25 at midnight IST.";
+
+  if (revealed && currentUser) {
+    loadOrnaments();
+  }
+}
+
+async function checkMyOrnament() {
+  if (!currentUser) return;
+
+  const { data, error } = await client
+    .from("ornaments")
+    .select("id")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    $("formStatus").textContent =
+      "Could not check your ornament. Please try again.";
+    return;
+  }
+
+  hasOrnament = !!data;
+
+  if (hasOrnament) {
+    $("addButton").disabled = true;
+    $("formStatus").textContent =
+      "You already have your ornament! One ornament per person.";
+  } else {
+    $("addButton").disabled = false;
+    $("formStatus").textContent = "";
+  }
+}
+
+function updateAccountUI() {
+  const loggedIn = !!currentUser;
+
+  $("signupForm").classList.toggle("hidden", loggedIn);
+  $("loginForm").classList.toggle("hidden", loggedIn);
+  $("logoutButton").classList.toggle("hidden", !loggedIn);
+  $("contributionSection").classList.toggle("hidden", !loggedIn);
+
+  if (loggedIn) {
+    $("authStatus").textContent =
+      "Signed in successfully! Welcome to the Christmas tree.";
+  } else {
+    $("authStatus").textContent = "You are not signed in.";
+    $("formStatus").textContent = "";
+  }
+}
+
+async function loadOrnaments() {
+  if (!isRevealed()) return;
+
+  const { data, error } = await client
+    .from("ornaments")
+    .select("id, nickname, country, shape, color")
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    $("ornamentList").textContent =
+      "Could not load ornaments. Please try again later.";
+    return;
+  }
+
+  $("ornamentList").replaceChildren();
+
+  data.forEach(item => {
+    const button = document.createElement("button");
+    button.className = "ornament";
+
+    const symbol = document.createElement("div");
+    symbol.className = "ornament-symbol";
+    symbol.textContent = symbols[item.shape] || "●";
+    symbol.style.color = item.color || "#d8b875";
+
+    const name = document.createElement("div");
+    name.textContent = item.nickname;
+
+    const country = document.createElement("small");
+    country.textContent = item.country;
+
+    button.append(symbol, name, country);
+
+    button.addEventListener("click", () => {
+      showMessage(item);
+    });
+
+    $("ornamentList").appendChild(button);
+  });
+}
+
+async function showMessage(ornament) {
+  const display = $("messageDisplay");
+  display.classList.remove("hidden");
+  display.textContent = "Loading message...";
+
+  const { data, error } = await client
+    .from("ornament_messages")
+    .select("message")
+    .eq("ornament_id", ornament.id)
+    .maybeSingle();
+
+  if (error) {
+    display.textContent =
+      "We couldn't load this message. Please try again.";
+    return;
+  }
+
+  display.replaceChildren();
+
+  const heading = document.createElement("h3");
+  heading.textContent = ornament.nickname + " · " + ornament.country;
+
+  const message = document.createElement("p");
+  message.textContent = data?.message ||
+    "This ornament was shared without a written message.";
+
+  display.append(heading, message);
+}
+
+$("signupForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  $("authStatus").textContent = "Creating your account...";
+
+  const { data, error } = await client.auth.signUp({
+    email: $("signupEmail").value.trim(),
+    password: $("signupPassword").value
+  });
+
+  if (error) {
+    $("authStatus").textContent = error.message;
+    return;
+  }
+
+  if (data.session) {
+    $("authStatus").textContent = "Account created successfully!";
+  } else {
+    $("authStatus").textContent =
+      "Account created! Check your email for a confirmation link, then sign in.";
+  }
 });
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  $("authStatus").textContent = "Signing in...";
+
+  const { error } = await client.auth.signInWithPassword({
+    email: $("loginEmail").value.trim(),
+    password: $("loginPassword").value
+  });
+
+  if (error) {
+    $("authStatus").textContent = error.message;
+  }
+});
+
+$("logoutButton").addEventListener("click", async () => {
+  const { error } = await client.auth.signOut();
+
+  if (error) {
+    $("authStatus").textContent = error.message;
+  }
+});
+
+client.auth.onAuthStateChange(async (event, session) => {
+  currentUser = session?.user || null;
+
+  updateAccountUI();
+
+  if (currentUser) {
+    await checkMyOrnament();
+
+    if (isRevealed()) {
+      await loadOrnaments();
+    }
+  }
+});
+
+$("ornamentForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!currentUser) {
+    $("formStatus").textContent = "Please sign in first.";
+    return;
+  }
+
+  if (hasOrnament) {
+    $("formStatus").textContent =
+      "You can only add one ornament.";
+    return;
+  }
+
+  $("addButton").disabled = true;
+  $("formStatus").textContent = "Adding your ornament...";
+
+  const ornament = {
+    user_id: currentUser.id,
+    nickname: $("nickname").value.trim(),
+    country: $("country").value.trim(),
+    shape: $("shape").value,
+    color: $("color").value,
+    sticker: "✨"
+  };
+
+  const { data, error } = await client
+    .from("ornaments")
+    .insert(ornament)
+    .select("id")
+    .single();
+
+  if (error) {
+    $("formStatus").textContent =
+      "Could not add your ornament: " + error.message;
+    $("addButton").disabled = false;
+    return;
+  }
+
+  const messageText = $("message").value.trim();
+
+  if (messageText) {
+    const { error: messageError } = await client
+      .from("ornament_messages")
+      .insert({
+        ornament_id: data.id,
+        message: messageText
+      });
+
+    if (messageError) {
+      $("formStatus").textContent =
+        "Your ornament was saved, but its message could not be saved. Please contact the site owner.";
+      await checkMyOrnament();
+      return;
+    }
+  }
+
+  hasOrnament = true;
+  $("addButton").disabled = true;
+  $("formStatus").textContent =
+    "Your ornament has been added! Merry Christmas! 🎄";
+
+  $("ornamentForm").reset();
+
+  if (isRevealed()) {
+    await loadOrnaments();
+  }
+});
+
+// Start the website.
+async function startWebsite() {
+  updateReveal();
+
+  const { data } = await client.auth.getSession();
+  currentUser = data.session?.user || null;
+
+  updateAccountUI();
+
+  if (currentUser) {
+    await checkMyOrnament();
+
+    if (isRevealed()) {
+      await loadOrnaments();
+    }
+  }
+}
+
+startWebsite();
+setInterval(updateReveal, 60000);
 </script>
+
 </body>
 </html>
+
