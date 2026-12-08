@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The World's Christmas Tree</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:#101b25;color:#fff;text-align:center}
+header{padding:55px 20px 15px}
+h1{font-size:clamp(35px,7vw,65px);font-weight:normal;margin:10px}
+p{color:#d8d9d4;line-height:1.7}
+.tree{font-size:clamp(150px,35vw,300px);line-height:1.2;filter:drop-shadow(0 0 25px #d6b56c)}
+.subtitle{font-size:17px}
+button{background:#d8b875;color:#15212a;border:0;border-radius:30px;padding:14px 24px;font-size:15px;cursor:pointer;margin:8px}
+section{padding:25px 20px}
+.card{max-width:430px;margin:20px auto;padding:25px;background:#1c2b35;border:1px solid #59636a;border-radius:18px}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;border-radius:9px;border:1px solid #9b9b8c;background:#f8f6ef;color:#18232a;font:15px Arial}
+textarea{min-height:90px}
+.hidden{display:none}
+#status{color:#e7cb8e}
+footer{padding:35px;color:#b8c0c4}
+</style>
+</head>
+<body>
+<header>
+<p>ONE TREE · ONE WORLD · A MILLION WISHES</p>
+<h1>The World's Christmas Tree</h1>
+<p class="subtitle">A little piece of Christmas, shared by the whole world.</p>
+</header>
+
+<section>
+<div id="tree" class="tree">🎄</div>
+<h2 id="treeTitle">A tree for everyone.</h2>
+<p id="treeText">Every ornament holds a name, a place and a little Christmas message.</p>
+<p id="status"></p>
+</section>
+
+<section>
+<div class="card">
+<h2>Add your ornament ✨</h2>
+<p>Become a little part of our worldwide Christmas tree.</p>
+<form id="ornamentForm">
+<input id="nickname" placeholder="Your nickname" maxlength="30" required>
+<input id="country" placeholder="Your country" maxlength="60" required>
+<select id="shape">
+<option value="round">Round ornament</option>
+<option value="star">Star</option>
+<option value="heart">Heart</option>
+<option value="bell">Bell</option>
+</select>
+<select id="color">
+<option value="#d8b875">Golden</option>
+<option value="#d97979">Red</option>
+<option value="#83b99b">Green</option>
+<option value="#a9b9dc">Blue</option>
+<option value="#d6a7cf">Pink</option>
+</select>
+<textarea id="message" maxlength="250" placeholder="Your little Christmas message (optional)"></textarea>
+<button type="submit">Add my ornament</button>
+</form>
+<p id="formStatus"></p>
+</div>
+</section>
+
+<section>
+<h2>Messages from around the world 💌</h2>
+<p>After the tree is revealed, click an ornament to read its message.</p>
+<div id="ornamentList"></div>
+</section>
+
+<footer>Made with Christmas spirit, for the whole world. ✨</footer>
+
+<script>
+const REVEAL_DATE = new Date("2026-12-24T18:30:00+00:00");
+const tree = document.getElementById("tree");
+const title = document.getElementById("treeTitle");
+const treeText = document.getElementById("treeText");
+const status = document.getElementById("status");
+const list = document.getElementById("ornamentList");
+
+function checkReveal(){
+  const revealed = new Date() >= REVEAL_DATE;
+  tree.classList.toggle("hidden",!revealed);
+  title.textContent = revealed ? "Our tree is revealed! ✨" : "Something magical is coming...";
+  treeText.textContent = revealed ? "The world is decorating one tree together." : "Come back on Christmas Eve to see our shared tree.";
+  status.textContent = revealed ? "The Christmas tree is now open to everyone." : "The tree will be revealed on December 24.";
+}
+checkReveal();
+setInterval(checkReveal,60000);
+
+document.getElementById("ornamentForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  document.getElementById("formStatus").textContent =
+    "Our database connection is not set up yet. Your ornament has not been saved. We'll connect it in the next step.";
+});
+</script>
+</body>
+</html>
