@@ -714,17 +714,17 @@ function createSnow() {
   snow.className = "snowflake";
   snow.textContent = "❄";
 
-  snow.style.position = "fixed";
   snow.style.left = Math.random() * 100 + "vw";
-  snow.style.top = "-30px";
-  snow.style.animationDuration = (6 + Math.random() * 6) + "s";
+  snow.style.top = "-25px";
+  snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+  snow.style.fontSize = (10 + Math.random() * 18) + "px";
 
   document.body.appendChild(snow);
 
-  setTimeout(() => snow.remove(), 13000);
+  setTimeout(() => snow.remove(), 14000);
 }
 
-setInterval(createSnow, 500);
+setInterval(createSnow, 250);
 </script>
 
 </body>
