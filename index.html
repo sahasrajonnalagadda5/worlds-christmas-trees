@@ -716,22 +716,7 @@ setInterval(updateReveal, 60000);
   
 
 // Create magical falling snow
-function createSnow() {
-  const snow = document.createElement("div");
-  snow.className = "snowflake";
-  snow.textContent = "❄";
 
-  snow.style.left = Math.random() * 100 + "vw";
-  snow.style.top = "-25px";
-  snow.style.animationDuration = (5 + Math.random() * 8) + "s";
-  snow.style.fontSize = (10 + Math.random() * 18) + "px";
-
-  document.body.appendChild(snow);
-
-  setTimeout(() => snow.remove(), 14000);
-}
-
-setInterval(createSnow, 250);
 </script>
 
 </body>
