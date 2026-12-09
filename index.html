@@ -718,7 +718,7 @@ window.createSnow = function() {
   snow.style.animationDuration = (5 + Math.random() * 7) + "s";
   snow.style.fontSize = (10 + Math.random() * 15) + "px";
 
-  document.body.appendChild(snow);
+document.body.prepend(snow);
 
   setTimeout(() => {
     snow.remove();
