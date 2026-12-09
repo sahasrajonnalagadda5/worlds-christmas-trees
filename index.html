@@ -714,8 +714,8 @@ window.createSnow = function() {
   snow.className = "snowflake";
   snow.textContent = "❄";
 
-  snow.style.left = Math.random() * 100 + "vw";
-  snow.style.top = Math.random() * 100 + "px";
+snow.style.left = Math.random() * window.innerWidth + "px";
+snow.style.top = Math.random() * window.innerHeight + "px";
   snow.style.animationDuration = (5 + Math.random() * 7) + "s";
   snow.style.fontSize = (10 + Math.random() * 15) + "px";
 
