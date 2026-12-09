@@ -707,8 +707,9 @@ async function startWebsite() {
 startWebsite();
 setInterval(updateReveal, 60000);
   
+
 // Create magical falling snow
-function createSnow() {
+window.createSnow = function() {
   const snow = document.createElement("div");
   snow.className = "snowflake";
   snow.textContent = "❄";
@@ -722,10 +723,10 @@ function createSnow() {
   setTimeout(() => {
     snow.remove();
   }, 12000);
-}
+};
 
-// Add snowflakes every 350 milliseconds
-setInterval(createSnow, 350);
+// Start falling snow
+setInterval(window.createSnow, 350);
 
 </script>
 
