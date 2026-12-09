@@ -463,10 +463,26 @@ async function loadOrnaments() {
 
   $("ornamentList").replaceChildren();
 
-  data.forEach(item => {
+ const positions = [
+  { left: "50%", top: "8%" },
+  { left: "28%", top: "23%" },
+  { left: "72%", top: "23%" },
+  { left: "15%", top: "43%" },
+  { left: "50%", top: "40%" },
+  { left: "85%", top: "43%" },
+  { left: "10%", top: "67%" },
+  { left: "32%", top: "65%" },
+  { left: "68%", top: "65%" },
+  { left: "90%", top: "67%" }
+];
+
+data.forEach((item, index) => {
     const button = document.createElement("button");
     button.className = "ornament";
-
+const position = positions[index % positions.length];
+button.style.left = position.left;
+button.style.top = position.top;
+button.style.transform = "translate(-50%, -50%)";
     const symbol = document.createElement("div");
     symbol.className = "ornament-symbol";
     symbol.textContent = symbols[item.shape] || "●";
