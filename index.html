@@ -180,6 +180,38 @@ footer { padding: 35px; color: #b8c0c4; }
   height: 45px;
   background: #80502b;
   border-radius: 5px;
+  #ornamentList {
+  position: absolute;
+  inset: 65px 20px 55px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+#ornamentList .ornament {
+  position: absolute;
+  width: 48px;
+  min-height: 48px;
+  padding: 3px;
+  border: 2px solid #f5d98b;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+#ornamentList .ornament-symbol {
+  font-size: 20px;
+}
+
+#ornamentList .ornament small {
+  font-size: 7px;
+}
 }</style>
 </head>
 
@@ -300,20 +332,25 @@ footer { padding: 35px; color: #b8c0c4; }
 </section>
 
 <section id="worldSection" class="hidden">
-  <h2>Ornaments from around the world 🌍</h2>
-  <p>Click an ornament to discover its Christmas message.</p>
 
-  <div id="ornamentList"></div>
-  <div id="messageDisplay" class="hidden"></div>
+  <div id="christmas-tree-section">
+    <h2>Our World's Christmas Tree 🎄</h2>
+    <p>One tree, thousands of wishes, one world.</p>
+
+    <div id="christmas-tree">
+      <div class="tree-star">⭐</div>
+      <div class="tree-layer layer-1"></div>
+      <div class="tree-layer layer-2"></div>
+      <div class="tree-layer layer-3"></div>
+      <div class="tree-trunk"></div>
+
+      <div id="ornamentList"></div>
+    </div>
+
+    <div id="messageDisplay" class="hidden"></div>
+  </div>
+
 </section>
-
-<footer>
-  Made with Christmas spirit, for the whole world. ✨
-</footer>
-
-<!-- Supabase library -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 // STEP 1: Add your Supabase connection details here.
 const SUPABASE_URL = "https://qpmdpcxrwtvgyhazdrhg.supabase.co";
