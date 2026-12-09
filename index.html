@@ -715,6 +715,7 @@ window.createSnow = function() {
   snow.textContent = "❄";
 
   snow.style.left = Math.random() * 100 + "vw";
+  snow.style.top = Math.random() * 100 + "px";
   snow.style.animationDuration = (5 + Math.random() * 7) + "s";
   snow.style.fontSize = (10 + Math.random() * 15) + "px";
 
@@ -726,8 +727,7 @@ document.body.prepend(snow);
 };
 
 // Start falling snow
-setInterval(window.createSnow, 350);
-
+setInterval(window.createSnow, 180);
 </script>
 
 </body>
