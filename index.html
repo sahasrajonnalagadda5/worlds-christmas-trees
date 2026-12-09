@@ -215,15 +215,15 @@ footer { padding: 35px; color: #b8c0c4; }
   
 /* Magical falling snow */
 .snowflake {
-  position: fixed;
+  position: fixed !important;
   top: 0;
-  color: white;
-  font-size: 16px;
-  opacity: 0.8;
+  color: #b8e8ff;
+  font-size: 18px;
+  opacity: 0.9;
   pointer-events: none;
-  z-index: 9999;
+  z-index: 99999;
   animation: snowfall linear infinite;
-  text-shadow: 0 0 8px #ffffff;
+  text-shadow: 0 0 8px white;
 }
 
 @keyframes snowfall {
