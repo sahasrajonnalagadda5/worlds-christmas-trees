@@ -76,7 +76,33 @@ button:disabled {
 .secondary { background: #d9e0e4; }
 
 .hidden { display: none !important; }
+.fairy-lights {
+  position: absolute;
+  inset: 55px 25px 65px;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 8%, #fff2a6 2px, transparent 5px),
+    radial-gradient(circle at 30% 23%, #ffd966 2px, transparent 5px),
+    radial-gradient(circle at 70% 23%, #fff2a6 2px, transparent 5px),
+    radial-gradient(circle at 18% 43%, #ffd966 2px, transparent 5px),
+    radial-gradient(circle at 50% 40%, #fff2a6 2px, transparent 5px),
+    radial-gradient(circle at 82% 43%, #ffd966 2px, transparent 5px),
+    radial-gradient(circle at 10% 67%, #fff2a6 2px, transparent 5px),
+    radial-gradient(circle at 32% 65%, #ffd966 2px, transparent 5px),
+    radial-gradient(circle at 68% 65%, #fff2a6 2px, transparent 5px),
+    radial-gradient(circle at 90% 67%, #ffd966 2px, transparent 5px);
+  filter: drop-shadow(0 0 5px #ffdf70);
+  animation: lightGlow 2s ease-in-out infinite alternate;
+}
 
+@keyframes lightGlow {
+  from { opacity: 0.65; }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px #ffdf70);
+  }
+}
 #ornamentList {
   display: flex;
   flex-wrap: wrap;
@@ -374,7 +400,9 @@ footer { padding: 35px; color: #b8c0c4; }
       <div class="tree-layer layer-3"></div>
       <div class="tree-trunk"></div>
 
-      <div id="ornamentList"></div>
+<div class="fairy-lights"></div>
+
+<div id="ornamentList"></div>
     </div>
 
     <div id="messageDisplay" class="hidden"></div>
